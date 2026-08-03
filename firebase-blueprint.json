@@ -1,0 +1,80 @@
+{
+  "entities": {
+    "games": {
+      "title": "Games",
+      "description": "HTML5 Arcade Games generated or uploaded by creators",
+      "properties": {
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "category": { "type": "string" },
+        "difficulty": { "type": "string" },
+        "thumbnailEmoji": { "type": "string" },
+        "thumbnailURL": { "type": "string" },
+        "html": { "type": "string" },
+        "creatorId": { "type": "string" },
+        "creatorName": { "type": "string" },
+        "creatorEmail": { "type": "string" },
+        "verified": { "type": "boolean" },
+        "plays": { "type": "number" },
+        "likes": { "type": "number" },
+        "createdAt": { "type": "string" }
+      },
+      "required": ["title", "html", "creatorId", "creatorName"]
+    },
+    "users": {
+      "title": "Users",
+      "description": "User profiles and wallet currency balances",
+      "properties": {
+        "email": { "type": "string" },
+        "username": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "bannerURL": { "type": "string" },
+        "level": { "type": "number" },
+        "xp": { "type": "number" },
+        "maxXp": { "type": "number" },
+        "coins": { "type": "number" },
+        "rubies": { "type": "number" },
+        "bountyPoints": { "type": "number" },
+        "gamesPlayed": { "type": "number" },
+        "creatorEarnings": { "type": "object" },
+        "inventory": { "type": "object" },
+        "equipped": { "type": "object" },
+        "dailyStreak": { "type": "number" },
+        "lastDailyClaim": { "type": "string" },
+        "milestonesCompleted": { "type": "array" }
+      },
+      "required": ["email", "username", "coins", "rubies"]
+    },
+    "bounties": {
+      "title": "Bounties",
+      "description": "Platform challenges for games",
+      "properties": {
+        "gameId": { "type": "string" },
+        "gameTitle": { "type": "string" },
+        "title": { "type": "string" },
+        "rules": { "type": "string" },
+        "difficulty": { "type": "string" },
+        "rewardCoins": { "type": "number" },
+        "rewardRubies": { "type": "number" },
+        "active": { "type": "boolean" },
+        "creatorId": { "type": "string" }
+      },
+      "required": ["gameId", "title", "rewardCoins"]
+    },
+    "shopItems": {
+      "title": "ShopItems",
+      "description": "Marketplace items and powerups",
+      "properties": {
+        "name": { "type": "string" },
+        "type": { "type": "string" },
+        "cost": { "type": "number" },
+        "currency": { "type": "string" },
+        "description": { "type": "string" },
+        "emoji": { "type": "string" },
+        "creatorId": { "type": "string" },
+        "creatorName": { "type": "string" }
+      },
+      "required": ["name", "cost", "currency"]
+    }
+  }
+}

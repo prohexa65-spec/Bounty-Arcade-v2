@@ -1,0 +1,49 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Helper function to check if user is admin
+    function isAdmin() {
+      return request.auth != null && (
+        request.auth.token.email == 'prohexa65@gmail.com' ||
+        request.auth.token.email.matches('(?i).*prohexa65@gmail\\.com.*')
+      );
+    }
+
+    // Helper function to check auth
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    // Games Collection
+    match /games/{gameId} {
+      allow read: if true;
+      allow create: if true;
+      allow update: if (request.resource.data.diff(resource.data).affectedKeys().hasOnly(['plays', 'likes'])) ||
+                    (isAuthenticated() && (resource.data.creatorId == request.auth.uid || isAdmin()));
+      allow delete: if isAuthenticated() && (resource.data.creatorId == request.auth.uid || isAdmin());
+    }
+
+    // Users Collection
+    match /users/{userId} {
+      allow read: if true;
+      allow write: if isAuthenticated() && (request.auth.uid == userId || isAdmin());
+    }
+
+    // Bounties Collection
+    match /bounties/{bountyId} {
+      allow read: if true;
+      allow create, update, delete: if true;
+    }
+
+    // Shop Items Collection
+    match /shopItems/{itemId} {
+      allow read: if true;
+      allow create, update, delete: if true;
+    }
+
+    // Default deny
+    match /{document=**} {
+      allow read, write: if isAdmin();
+    }
+  }
+}

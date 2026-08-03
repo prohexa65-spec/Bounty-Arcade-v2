@@ -1,0 +1,6 @@
+{
+  "name": "Bounty Arcade AI",
+  "description": "AI-powered arcade platform with Gemini game generation, bounties, creator shop, and revenue sharing economy.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
